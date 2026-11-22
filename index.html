@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Surya Pramuditya Prayogi | Portfolio</title>
     
-    <!-- Google Fonts: Poppins -->
+    <!-- Google Fonts: Poppins & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -21,28 +21,40 @@
                 extend: {
                     fontFamily: {
                         poppins: ['Poppins', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
                         onyx: {
-                            900: '#0f0f0f', /* Deep Onyx Black */
-                            800: '#171717', 
-                            700: '#262626', 
-                            600: '#333333', 
+                            950: '#070709',
+                            900: '#0d0d10',
+                            800: '#16161b',
+                            700: '#24242c',
                         },
                         champagne: {
-                            DEFAULT: '#D4AF37', /* Champagne Gold */
-                            light: '#E6C762',
-                            dark: '#AA8C2C',
+                            DEFAULT: '#D4AF37',
+                            light: '#F0D57A',
+                            dark: '#9E7F1E',
                         }
                     },
                     animation: {
-                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
-                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+                        'liquid-float': 'liquidFloat 14s ease-in-out infinite',
+                        'liquid-float-reverse': 'liquidFloatReverse 18s ease-in-out infinite',
+                        'spin-slow': 'spin 18s linear infinite',
                     },
                     keyframes: {
                         fadeInUp: {
-                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '0%': { opacity: '0', transform: 'translateY(24px)' },
                             '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        liquidFloat: {
+                            '0%, 100%': { transform: 'translate(0px, 0px) scale(1)', borderRadius: '42% 58% 70% 30% / 45% 45% 55% 55%' },
+                            '33%': { transform: 'translate(35px, -45px) scale(1.06)', borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%' },
+                            '66%': { transform: 'translate(-25px, 25px) scale(0.96)', borderRadius: '35% 65% 55% 45% / 40% 60% 40% 60%' },
+                        },
+                        liquidFloatReverse: {
+                            '0%, 100%': { transform: 'translate(0px, 0px) scale(1)', borderRadius: '55% 45% 35% 65% / 50% 60% 40% 50%' },
+                            '50%': { transform: 'translate(-40px, -30px) scale(1.08)', borderRadius: '40% 60% 65% 35% / 35% 45% 55% 65%' },
                         }
                     }
                 }
@@ -51,72 +63,229 @@
     </script>
 
     <style>
-        /* Custom Styles & Utilities */
+        /* Base Canvas */
         body {
-            background-color: #0f0f0f;
+            background-color: #070709;
             color: #E2E8F0;
             overflow-x: hidden;
         }
 
-        /* Custom Scrollbar for Premium Feel */
+        /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #0f0f0f;
+            background: #070709;
         }
         ::-webkit-scrollbar-thumb {
-            background: #333333;
-            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 999px;
+            border: 2px solid #070709;
         }
         ::-webkit-scrollbar-thumb:hover {
             background: #D4AF37;
         }
 
-        /* Gradient Text */
+        /* Gradient Gold Text */
         .text-gradient-gold {
-            background: linear-gradient(135deg, #E6C762 0%, #D4AF37 50%, #AA8C2C 100%);
+            background: linear-gradient(135deg, #FFF1B8 0%, #E6C762 35%, #D4AF37 70%, #AA8C2C 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
-        /* Glassmorphism Navbar */
-        .nav-glass {
-            background: rgba(15, 15, 15, 0.8);
+        /* =========================================
+           LIQUID GLASS DESIGN SYSTEM
+           ========================================= */
+
+        /* Floating Liquid Glass Navbar */
+        .liquid-nav {
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.08) 0%,
+                rgba(255, 255, 255, 0.02) 100%
+            );
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow:
+                inset 0 1px 1px 0 rgba(255, 255, 255, 0.25),
+                inset 0 -1px 1px 0 rgba(212, 175, 55, 0.12),
+                0 12px 32px -8px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Primary Liquid Glass Surface */
+        .liquid-glass {
+            position: relative;
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.075) 0%,
+                rgba(255, 255, 255, 0.025) 55%,
+                rgba(212, 175, 55, 0.04) 100%
+            );
+            backdrop-filter: blur(26px) saturate(175%);
+            -webkit-backdrop-filter: blur(26px) saturate(175%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow:
+                inset 0 1px 1px 0 rgba(255, 255, 255, 0.22),
+                inset 1px 0 1px 0 rgba(255, 255, 255, 0.08),
+                inset 0 -1px 1px 0 rgba(212, 175, 55, 0.1),
+                0 24px 48px -16px rgba(0, 0, 0, 0.75);
+        }
+
+        /* Nested / Subtle Liquid Glass Layer */
+        .liquid-glass-inner {
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.05) 0%,
+                rgba(15, 15, 20, 0.35) 100%
+            );
+            backdrop-filter: blur(18px) saturate(150%);
+            -webkit-backdrop-filter: blur(18px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow:
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.15),
+                0 10px 25px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Interactive Liquid Glass Card with Specular Sheen */
+        .liquid-card {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.4s ease,
+                        box-shadow 0.45s ease;
+        }
+
+        /* Diagonal Glass Reflection Streak */
+        .liquid-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                125deg,
+                rgba(255, 255, 255, 0.14) 0%,
+                rgba(255, 255, 255, 0.03) 28%,
+                transparent 55%
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Cursor-Following Liquid Specular Glow */
+        .liquid-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                420px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+                rgba(212, 175, 55, 0.14),
+                rgba(255, 255, 255, 0.05) 40%,
+                transparent 70%
+            );
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .liquid-card:hover::after {
+            opacity: 1;
+        }
+
+        .liquid-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            border-color: rgba(212, 175, 55, 0.42);
+            box-shadow:
+                inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.32),
+                inset 0 -1px 1px 0 rgba(212, 175, 55, 0.22),
+                0 28px 55px -15px rgba(0, 0, 0, 0.8),
+                0 0 32px -8px rgba(212, 175, 55, 0.18);
+        }
+
+        /* Liquid Glass Pill / Tag */
+        .liquid-pill {
+            background: rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
         }
 
-        /* Card Hover Effects */
-        .project-card {
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            border: 1px solid rgba(51, 51, 51, 0.5);
-        }
-        .project-card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(212, 175, 55, 0.4);
-            box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.15);
+        /* Primary Liquid Gold Button */
+        .liquid-btn-gold {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(
+                135deg,
+                rgba(240, 213, 122, 0.95) 0%,
+                rgba(212, 175, 55, 0.9) 50%,
+                rgba(170, 140, 44, 0.95) 100%
+            );
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 245, 200, 0.55);
+            box-shadow:
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
+                inset 0 -2px 4px rgba(110, 85, 15, 0.4),
+                0 10px 28px -6px rgba(212, 175, 55, 0.42);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* Inputs */
-        .input-premium {
-            background: #171717;
-            border: 1px solid #333333;
+        .liquid-btn-gold:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow:
+                inset 0 1.5px 1.5px rgba(255, 255, 255, 0.8),
+                0 14px 34px -4px rgba(212, 175, 55, 0.58);
+        }
+
+        /* Secondary Frosted Glass Button */
+        .liquid-btn-glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px) saturate(160%);
+            -webkit-backdrop-filter: blur(16px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.22),
+                0 8px 24px -8px rgba(0, 0, 0, 0.5);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .liquid-btn-glass:hover {
+            background: rgba(212, 175, 55, 0.12);
+            border-color: rgba(212, 175, 55, 0.45);
+            color: #F0D57A;
+            transform: translateY(-2px);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.3),
+                0 12px 28px -6px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Recessed Liquid Glass Input */
+        .liquid-input {
+            background: rgba(10, 10, 14, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow:
+                inset 0 2px 6px rgba(0, 0, 0, 0.45),
+                0 1px 0 rgba(255, 255, 255, 0.06);
             transition: all 0.3s ease;
         }
-        .input-premium:focus {
+
+        .liquid-input:focus {
             outline: none;
-            border-color: #D4AF37;
-            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+            background: rgba(18, 18, 24, 0.65);
+            border-color: rgba(212, 175, 55, 0.6);
+            box-shadow:
+                inset 0 2px 6px rgba(0, 0, 0, 0.35),
+                0 0 0 3px rgba(212, 175, 55, 0.16);
         }
 
-        /* Reveal on scroll utility class */
+        /* Reveal on Scroll */
         .reveal {
             opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease-out;
+            transform: translateY(28px);
+            transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .reveal.active {
             opacity: 1;
@@ -124,33 +293,45 @@
         }
     </style>
 </head>
-<body class="font-poppins antialiased selection:bg-champagne selection:text-onyx-900">
+<body class="font-poppins antialiased selection:bg-champagne selection:text-onyx-950 relative">
 
-    <!-- Header / Navigation -->
-    <header class="fixed w-full top-0 z-50 nav-glass transition-all duration-300" id="navbar">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
+    <!-- Ambient Liquid Refraction Orbs (Fixed Background Layer for Glass Refraction) -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
+        <!-- Top-Left Champagne Glow -->
+        <div class="absolute -top-24 -left-24 w-[420px] h-[420px] bg-champagne/15 blur-[110px] animate-liquid-float"></div>
+        <!-- Center-Right Warm Gold & Pearl Liquid Blob -->
+        <div class="absolute top-1/3 -right-32 w-[480px] h-[480px] bg-champagne-dark/20 blur-[130px] animate-liquid-float-reverse"></div>
+        <!-- Bottom-Left Subtle Silver/Ice Shimmer -->
+        <div class="absolute bottom-10 left-1/4 w-[400px] h-[400px] bg-white/[0.045] blur-[120px] animate-liquid-float"></div>
+        <!-- Deep Gold Accent near Footer -->
+        <div class="absolute -bottom-28 right-1/4 w-[460px] h-[460px] bg-champagne/12 blur-[120px] animate-liquid-float-reverse"></div>
+    </div>
+
+    <!-- Floating Liquid Glass Header / Navigation -->
+    <header class="fixed w-full top-0 z-50 px-4 sm:px-6 lg:px-8 pt-4 transition-all duration-300">
+        <div id="navbar" class="max-w-6xl mx-auto liquid-nav rounded-2xl md:rounded-full px-6 transition-all duration-300">
+            <div class="flex items-center justify-between h-16 md:h-[68px]">
                 <!-- Logo -->
                 <div class="flex-shrink-0 cursor-pointer">
-                    <a href="#" class="text-2xl font-bold tracking-tighter text-white">
-                        S<span class="text-champagne">P</span>P.
+                    <a href="#" class="text-2xl font-bold tracking-tighter text-white flex items-center gap-1">
+                        S<span class="text-champagne">P</span>P<span class="text-champagne">.</span>
                     </a>
                 </div>
                 
                 <!-- Desktop Menu -->
                 <nav class="hidden md:block">
-                    <ul class="flex space-x-8">
-                        <li><a href="#home" class="text-gray-300 hover:text-champagne transition-colors duration-300 text-sm font-medium">Home</a></li>
-                        <li><a href="#about" class="text-gray-300 hover:text-champagne transition-colors duration-300 text-sm font-medium">About</a></li>
-                        <li><a href="#projects" class="text-gray-300 hover:text-champagne transition-colors duration-300 text-sm font-medium">Projects</a></li>
-                        <li><a href="#contact" class="text-gray-300 hover:text-champagne transition-colors duration-300 text-sm font-medium">Contact</a></li>
+                    <ul class="flex items-center space-x-2">
+                        <li><a href="#home" class="px-4 py-2 rounded-full text-gray-300 hover:text-white hover:bg-white/[0.07] transition-all duration-300 text-sm font-medium">Home</a></li>
+                        <li><a href="#about" class="px-4 py-2 rounded-full text-gray-300 hover:text-white hover:bg-white/[0.07] transition-all duration-300 text-sm font-medium">About</a></li>
+                        <li><a href="#projects" class="px-4 py-2 rounded-full text-gray-300 hover:text-white hover:bg-white/[0.07] transition-all duration-300 text-sm font-medium">Projects</a></li>
+                        <li><a href="#contact" class="px-4 py-2 rounded-full text-gray-300 hover:text-white hover:bg-white/[0.07] transition-all duration-300 text-sm font-medium">Contact</a></li>
                     </ul>
                 </nav>
 
                 <!-- Mobile Menu Button -->
                 <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-champagne focus:outline-none">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="w-10 h-10 rounded-xl liquid-pill flex items-center justify-center text-gray-200 hover:text-champagne focus:outline-none transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                         </svg>
                     </button>
@@ -158,47 +339,59 @@
             </div>
         </div>
 
-        <!-- Mobile Menu Panel -->
-        <div id="mobile-menu" class="hidden md:hidden bg-onyx-800 border-b border-onyx-600 absolute w-full">
-            <ul class="px-4 pt-2 pb-6 space-y-2 text-center">
-                <li><a href="#home" class="mobile-link block py-3 text-gray-300 hover:text-champagne font-medium">Home</a></li>
-                <li><a href="#about" class="mobile-link block py-3 text-gray-300 hover:text-champagne font-medium">About</a></li>
-                <li><a href="#projects" class="mobile-link block py-3 text-gray-300 hover:text-champagne font-medium">Projects</a></li>
-                <li><a href="#contact" class="mobile-link block py-3 text-gray-300 hover:text-champagne font-medium">Contact</a></li>
+        <!-- Floating Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden max-w-6xl mx-auto mt-2 liquid-glass rounded-2xl overflow-hidden">
+            <ul class="px-4 py-4 space-y-1 text-center">
+                <li><a href="#home" class="mobile-link block py-3 rounded-xl text-gray-200 hover:text-champagne hover:bg-white/[0.06] font-medium transition-all">Home</a></li>
+                <li><a href="#about" class="mobile-link block py-3 rounded-xl text-gray-200 hover:text-champagne hover:bg-white/[0.06] font-medium transition-all">About</a></li>
+                <li><a href="#projects" class="mobile-link block py-3 rounded-xl text-gray-200 hover:text-champagne hover:bg-white/[0.06] font-medium transition-all">Projects</a></li>
+                <li><a href="#contact" class="mobile-link block py-3 rounded-xl text-gray-200 hover:text-champagne hover:bg-white/[0.06] font-medium transition-all">Contact</a></li>
             </ul>
         </div>
     </header>
 
-    <main>
+    <main class="relative z-10">
         <!-- Hero Section -->
-        <section id="home" class="min-h-screen flex items-center justify-center pt-20 relative overflow-hidden">
-            <!-- Decorative Background Element -->
-            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-champagne opacity-[0.03] rounded-full blur-3xl animate-pulse-slow pointer-events-none"></div>
-            
-            <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 w-full text-center md:text-left flex flex-col md:flex-row items-center gap-12 md:gap-8">
+        <section id="home" class="min-h-screen flex items-center justify-center pt-28 pb-16 relative">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full text-center md:text-left flex flex-col md:flex-row items-center gap-12 md:gap-10">
                 
-                <!-- Profile Image -->
-                <div class="w-full md:w-5/12 lg:w-1/3 flex justify-center md:justify-end animate-fade-in-up md:order-2 mt-8 md:mt-0">
-                    <div class="relative w-56 h-56 md:w-72 md:h-72 rounded-full p-2 border-2 border-dashed border-champagne opacity-90 hover:opacity-100 transition-opacity duration-300 shadow-[0_0_40px_rgba(212,175,55,0.15)]">
-                        <img src="https://placehold.co/400x400/D4AF37/0f0f0f?text=Photo" alt="Surya Pramuditya Prayogi" class="w-full h-full object-cover rounded-full">
+                <!-- Liquid Glass Profile Frame -->
+                <div class="w-full md:w-5/12 lg:w-1/3 flex justify-center md:justify-end animate-fade-in-up md:order-2">
+                    <div class="relative group">
+                        <!-- Ambient Halo Behind Photo -->
+                        <div class="absolute -inset-3 rounded-full bg-gradient-to-tr from-champagne/30 via-white/10 to-champagne-dark/30 blur-xl opacity-75 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        
+                        <!-- Outer Liquid Glass Ring -->
+                        <div class="relative w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-full p-3 liquid-glass flex items-center justify-center">
+                            <!-- Subtle Rotating Specular Ring -->
+                            <div class="absolute inset-1.5 rounded-full border border-dashed border-champagne/45 animate-spin-slow pointer-events-none"></div>
+                            <img src="https://placehold.co/400x400/141418/D4AF37?text=SPP" alt="Surya Pramuditya Prayogi" class="w-full h-full object-cover rounded-full border border-white/15 shadow-inner">
+                        </div>
                     </div>
                 </div>
 
-                <!-- Text Content -->
+                <!-- Hero Text Content -->
                 <div class="w-full md:w-7/12 lg:w-2/3 animate-fade-in-up md:order-1">
-                    <p class="text-champagne font-medium tracking-wide uppercase text-sm mb-4">Welcome to my digital space</p>
-                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-4 leading-tight">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full liquid-pill mb-6">
+                        <span class="w-2 h-2 rounded-full bg-champagne animate-pulse"></span>
+                        <span class="text-champagne-light font-medium tracking-wider uppercase text-xs">Welcome to my digital space</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-5 leading-[1.12] tracking-tight">
                         Hi, I'm <br class="hidden md:block" />
                         <span class="text-gradient-gold">Surya Pramuditya Prayogi</span>
                     </h1>
-                    <h2 class="text-xl md:text-2xl text-gray-400 font-light mb-8 max-w-2xl mx-auto md:mx-0">
-                        Software Engineering Technology Student <br/> Web & IoT Developer &middot; UI/UX Designer
+
+                    <h2 class="text-lg sm:text-xl md:text-2xl text-gray-300/90 font-light mb-9 max-w-2xl mx-auto md:mx-0 leading-relaxed">
+                        Software Engineering Technology Student <br class="hidden sm:inline" />
+                        <span class="text-gray-400">Web & IoT Developer &middot; UI/UX Designer</span>
                     </h2>
-                    <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start space-y-4 sm:space-y-0 sm:space-x-6">
-                        <a href="#projects" class="bg-champagne hover:bg-champagne-light text-onyx-900 px-8 py-3.5 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 shadow-[0_0_20px_rgba(212,175,55,0.3)]">
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 sm:gap-5">
+                        <a href="#projects" class="w-full sm:w-auto text-center liquid-btn-gold text-onyx-950 px-8 py-3.5 rounded-full font-semibold">
                             View My Work
                         </a>
-                        <a href="#contact" class="text-gray-300 hover:text-champagne px-8 py-3.5 rounded-full border border-gray-600 hover:border-champagne transition-all duration-300 font-medium">
+                        <a href="#contact" class="w-full sm:w-auto text-center liquid-btn-glass text-gray-200 px-8 py-3.5 rounded-full font-medium">
                             Let's Connect
                         </a>
                     </div>
@@ -207,206 +400,234 @@
         </section>
 
         <!-- About Section -->
-        <section id="about" class="py-24 bg-onyx-800 relative">
+        <section id="about" class="py-24 relative">
             <div class="max-w-7xl mx-auto px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                    
+                    <!-- Liquid Glass Code Window -->
                     <div class="reveal order-2 lg:order-1">
-                        <!-- Code Block Visual -->
-                        <div class="bg-onyx-900 rounded-xl p-6 border border-onyx-600 shadow-2xl relative">
-                            <div class="flex space-x-2 mb-4">
-                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
-                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
-                            </div>
-                            <pre class="text-sm font-mono text-gray-300 overflow-x-auto"><code class="language-javascript">const developer = {
-    name: "Surya Pramuditya Prayogi",
-    nim: "B26006",
-    role: ["Web Developer", "IoT Dev", "UI/UX Designer"],
+                        <div class="liquid-glass liquid-card rounded-3xl p-6 sm:p-8">
+                            <div class="relative z-10">
+                                <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+                                    <div class="flex space-x-2">
+                                        <div class="w-3 h-3 rounded-full bg-red-400/80 shadow-[0_0_8px_rgba(248,113,113,0.5)]"></div>
+                                        <div class="w-3 h-3 rounded-full bg-amber-300/80 shadow-[0_0_8px_rgba(252,211,77,0.5)]"></div>
+                                        <div class="w-3 h-3 rounded-full bg-emerald-400/80 shadow-[0_0_8px_rgba(52,211,153,0.5)]"></div>
+                                    </div>
+                                    <span class="text-xs font-mono text-gray-400">developer.config.js</span>
+                                </div>
+                                <pre class="text-xs sm:text-sm font-mono text-gray-200 overflow-x-auto leading-relaxed"><code><span class="text-champagne">const</span> developer = {
+    name: <span class="text-emerald-300">"Surya Pramuditya Prayogi"</span>,
+    nim: <span class="text-emerald-300">"B26006"</span>,
+    role: [<span class="text-emerald-300">"Web Developer"</span>, <span class="text-emerald-300">"IoT Dev"</span>, <span class="text-emerald-300">"UI/UX Designer"</span>],
     stack: [
-        "HTML/CSS/JS", 
-        "Tailwind CSS", 
-        "ESP32", 
-        "IoT Protocols"
+        <span class="text-emerald-300">"HTML/CSS/JS"</span>, 
+        <span class="text-emerald-300">"Tailwind CSS"</span>, 
+        <span class="text-emerald-300">"ESP32"</span>, 
+        <span class="text-emerald-300">"IoT Protocols"</span>
     ],
-    passion: "Crafting intuitive digital & physical solutions"
+    passion: <span class="text-emerald-300">"Crafting intuitive digital & physical solutions"</span>
 };
 
-developer.innovate();</code></pre>
+developer.<span class="text-champagne-light">innovate</span>();</code></pre>
+                            </div>
                         </div>
                     </div>
+
+                    <!-- About Copy -->
                     <div class="reveal order-1 lg:order-2">
-                        <div class="inline-flex items-center space-x-2 mb-4">
-                            <span class="w-8 h-[1px] bg-champagne"></span>
+                        <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full liquid-pill mb-5">
+                            <span class="w-6 h-[1.5px] bg-champagne"></span>
                             <span class="text-champagne uppercase tracking-widest text-xs font-semibold">About Me</span>
                         </div>
-                        <h3 class="text-3xl md:text-4xl font-bold text-white mb-6">Bridging the Gap Between Software and Hardware.</h3>
-                        <p class="text-gray-400 leading-relaxed mb-6">
-                            Hello! I am <strong class="text-gray-200 font-semibold">Surya Pramuditya Prayogi</strong>, a dedicated Software Engineering Technology student (NIM: B26006). I have a profound passion for building intuitive UI/UX designs and developing robust applications.
+                        <h3 class="text-3xl md:text-4xl font-bold text-white mb-6 leading-tight">
+                            Bridging the Gap Between Software and Hardware.
+                        </h3>
+                        <p class="text-gray-300/90 leading-relaxed mb-5">
+                            Hello! I am <strong class="text-white font-semibold">Surya Pramuditya Prayogi</strong>, a dedicated Software Engineering Technology student (NIM: B26006). I have a profound passion for building intuitive UI/UX designs and developing robust applications.
                         </p>
-                        <p class="text-gray-400 leading-relaxed mb-8">
-                            My expertise lies in native web technologies and modern frameworks like <strong class="text-champagne font-medium">Tailwind CSS</strong>. Beyond the web, I actively develop Internet of Things (IoT) solutions using <strong class="text-champagne font-medium">ESP32</strong>, creating seamless interactions between software interfaces and physical hardware.
+                        <p class="text-gray-300/90 leading-relaxed mb-8">
+                            My expertise lies in native web technologies and modern frameworks like <strong class="text-champagne-light font-medium">Tailwind CSS</strong>. Beyond the web, I actively develop Internet of Things (IoT) solutions using <strong class="text-champagne-light font-medium">ESP32</strong>, creating seamless interactions between software interfaces and physical hardware.
                         </p>
                         
-                        <div class="grid grid-cols-2 gap-6 pt-6 border-t border-onyx-600">
-                            <div>
-                                <h4 class="text-white font-semibold mb-2">Web Design</h4>
-                                <p class="text-sm text-gray-500">Native Web, Tailwind, UI/UX</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="liquid-glass-inner rounded-2xl p-5">
+                                <div class="w-9 h-9 rounded-xl liquid-pill flex items-center justify-center text-champagne mb-3">
+                                    <i class="fa-solid fa-layer-group text-sm"></i>
+                                </div>
+                                <h4 class="text-white font-semibold mb-1">Web Design</h4>
+                                <p class="text-sm text-gray-400">Native Web, Tailwind, UI/UX</p>
                             </div>
-                            <div>
-                                <h4 class="text-white font-semibold mb-2">IoT Development</h4>
-                                <p class="text-sm text-gray-500">ESP32, Sensors, Dashboards</p>
+                            <div class="liquid-glass-inner rounded-2xl p-5">
+                                <div class="w-9 h-9 rounded-xl liquid-pill flex items-center justify-center text-champagne mb-3">
+                                    <i class="fa-solid fa-microchip text-sm"></i>
+                                </div>
+                                <h4 class="text-white font-semibold mb-1">IoT Development</h4>
+                                <p class="text-sm text-gray-400">ESP32, Sensors, Dashboards</p>
                             </div>
                         </div>
                     </div>
+
                 </div>
             </div>
         </section>
 
         <!-- Projects Section -->
-        <section id="projects" class="py-24 bg-onyx-900 relative">
+        <section id="projects" class="py-24 relative">
             <div class="max-w-7xl mx-auto px-6 lg:px-8">
                 <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-                    <div class="inline-flex items-center justify-center space-x-2 mb-4">
-                        <span class="w-8 h-[1px] bg-champagne"></span>
+                    <div class="inline-flex items-center justify-center space-x-2 px-4 py-1.5 rounded-full liquid-pill mb-4">
+                        <span class="w-6 h-[1.5px] bg-champagne"></span>
                         <span class="text-champagne uppercase tracking-widest text-xs font-semibold">Portfolio</span>
-                        <span class="w-8 h-[1px] bg-champagne"></span>
+                        <span class="w-6 h-[1.5px] bg-champagne"></span>
                     </div>
                     <h3 class="text-3xl md:text-5xl font-bold text-white">Featured Projects</h3>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Symmetrical 2x2 Liquid Glass Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
                     <!-- Project 1 -->
-                    <div class="project-card bg-onyx-800 rounded-2xl overflow-hidden reveal group flex flex-col h-full">
-                        <div class="h-48 bg-onyx-700 relative overflow-hidden flex items-center justify-center">
-                            <div class="absolute inset-0 opacity-20 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PHBhdGggZD0iTTAgMGgyMHYyMEgwem0xMCAxMGgxMHYxMEgxMHoiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iLjA1Ii8+PC9zdmc+')]"></div>
-                            <svg class="w-16 h-16 text-champagne group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
-                            </svg>
+                    <div class="liquid-glass liquid-card rounded-3xl overflow-hidden reveal group flex flex-col h-full">
+                        <div class="h-48 relative overflow-hidden flex items-center justify-center border-b border-white/10 bg-gradient-to-br from-white/[0.04] via-transparent to-champagne/[0.08]">
+                            <div class="w-24 h-24 rounded-full bg-champagne/15 blur-2xl absolute"></div>
+                            <div class="relative z-10 w-20 h-20 rounded-2xl liquid-glass-inner flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                                <svg class="w-10 h-10 text-champagne" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                                </svg>
+                            </div>
                         </div>
-                        <div class="p-8 flex-grow flex flex-col justify-between">
+                        <div class="p-8 flex-grow flex flex-col justify-between relative z-10">
                             <div>
                                 <span class="text-xs font-semibold text-champagne tracking-wider uppercase mb-2 block">IoT Dashboard</span>
-                                <h4 class="text-xl font-bold text-white mb-3 group-hover:text-champagne transition-colors">House Control</h4>
-                                <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                                <h4 class="text-xl font-bold text-white mb-3 group-hover:text-champagne-light transition-colors">House Control</h4>
+                                <p class="text-gray-300/85 text-sm leading-relaxed mb-6">
                                     A responsive and intuitive web dashboard connected to an ESP32 microcontroller, designed for seamless smart home automation and real-time environment monitoring.
                                 </p>
                             </div>
-                            <div class="flex flex-col gap-4 mt-4">
-                                <a href="https://esp32server-lilac.vercel.app/" target="_blank" class="inline-block text-center bg-champagne hover:bg-champagne-light text-onyx-900 px-4 py-2.5 rounded-lg font-semibold transition-colors duration-300 shadow-[0_0_10px_rgba(212,175,55,0.3)]">
+                            <div class="flex flex-col gap-4 mt-2">
+                                <a href="https://esp32server-lilac.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-block text-center liquid-btn-gold text-onyx-950 px-5 py-2.5 rounded-xl font-semibold text-sm">
                                     Visit Control Website <i class="fa-solid fa-arrow-up-right-from-square ml-2"></i>
                                 </a>
                                 <div class="flex flex-wrap gap-2">
-                                    <span class="text-xs bg-onyx-900 text-gray-300 px-3 py-1 rounded-full border border-onyx-600">ESP32</span>
-                                    <span class="text-xs bg-onyx-900 text-gray-300 px-3 py-1 rounded-full border border-onyx-600">HTML/JS</span>
-                                    <span class="text-xs bg-onyx-900 text-gray-300 px-3 py-1 rounded-full border border-onyx-600">Tailwind</span>
+                                    <span class="text-xs liquid-pill text-gray-200 px-3 py-1 rounded-full">ESP32</span>
+                                    <span class="text-xs liquid-pill text-gray-200 px-3 py-1 rounded-full">HTML/JS</span>
+                                    <span class="text-xs liquid-pill text-gray-200 px-3 py-1 rounded-full">Tailwind</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Project 2 -->
-                    <div class="project-card bg-onyx-800 rounded-2xl overflow-hidden reveal group flex flex-col h-full" style="transition-delay: 100ms;">
-                        <div class="h-48 bg-onyx-700 relative overflow-hidden flex items-center justify-center">
-                            <div class="absolute inset-0 opacity-20 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PHBhdGggZD0iTTAgMGgyMHYyMEgwem0xMCAxMGgxMHYxMEgxMHoiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iLjA1Ii8+PC9zdmc+')]"></div>
-                            <svg class="w-16 h-16 text-champagne group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
-                            </svg>
+                    <div class="liquid-glass liquid-card rounded-3xl overflow-hidden reveal group flex flex-col h-full" style="transition-delay: 100ms;">
+                        <div class="h-48 relative overflow-hidden flex items-center justify-center border-b border-white/10 bg-gradient-to-br from-white/[0.04] via-transparent to-champagne/[0.08]">
+                            <div class="w-24 h-24 rounded-full bg-champagne/15 blur-2xl absolute"></div>
+                            <div class="relative z-10 w-20 h-20 rounded-2xl liquid-glass-inner flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                                <svg class="w-10 h-10 text-champagne" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                                </svg>
+                            </div>
                         </div>
-                        <div class="p-8 flex-grow flex flex-col justify-between">
+                        <div class="p-8 flex-grow flex flex-col justify-between relative z-10">
                             <div>
                                 <span class="text-xs font-semibold text-champagne tracking-wider uppercase mb-2 block">Hardware Integration</span>
-                                <h4 class="text-xl font-bold text-white mb-3 group-hover:text-champagne transition-colors">InfaSense</h4>
-                                <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                                <h4 class="text-xl font-bold text-white mb-3 group-hover:text-champagne-light transition-colors">InfaSense</h4>
+                                <p class="text-gray-300/85 text-sm leading-relaxed mb-6">
                                     An advanced monitoring system bridging physical sensor data to a sleek web interface. Focused on precise data visualization and low-latency updates.
                                 </p>
                             </div>
-                            <div class="flex flex-wrap gap-2 mt-4">
-                                <span class="text-xs bg-onyx-900 text-gray-300 px-3 py-1 rounded-full border border-onyx-600">IoT</span>
-                                <span class="text-xs bg-onyx-900 text-gray-300 px-3 py-1 rounded-full border border-onyx-600">WebSockets</span>
-                                <span class="text-xs bg-onyx-900 text-gray-300 px-3 py-1 rounded-full border border-onyx-600">UI/UX</span>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                <span class="text-xs liquid-pill text-gray-200 px-3 py-1 rounded-full">IoT</span>
+                                <span class="text-xs liquid-pill text-gray-200 px-3 py-1 rounded-full">WebSockets</span>
+                                <span class="text-xs liquid-pill text-gray-200 px-3 py-1 rounded-full">UI/UX</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Project 3 -->
-                    <div class="project-card bg-onyx-800 rounded-2xl overflow-hidden reveal group flex flex-col h-full" style="transition-delay: 200ms;">
-                        <div class="h-48 bg-onyx-700 relative overflow-hidden flex items-center justify-center">
-                            <div class="absolute inset-0 opacity-20 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PHBhdGggZD0iTTAgMGgyMHYyMEgwem0xMCAxMGgxMHYxMEgxMHoiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iLjA1Ii8+PC9zdmc+')]"></div>
-                            <svg class="w-16 h-16 text-champagne group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
-                            </svg>
+                    <div class="liquid-glass liquid-card rounded-3xl overflow-hidden reveal group flex flex-col h-full" style="transition-delay: 150ms;">
+                        <div class="h-48 relative overflow-hidden flex items-center justify-center border-b border-white/10 bg-gradient-to-br from-white/[0.04] via-transparent to-champagne/[0.08]">
+                            <div class="w-24 h-24 rounded-full bg-champagne/15 blur-2xl absolute"></div>
+                            <div class="relative z-10 w-20 h-20 rounded-2xl liquid-glass-inner flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                                <svg class="w-10 h-10 text-champagne" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                </svg>
+                            </div>
                         </div>
-                        <div class="p-8 flex-grow flex flex-col justify-between">
+                        <div class="p-8 flex-grow flex flex-col justify-between relative z-10">
                             <div>
                                 <span class="text-xs font-semibold text-champagne tracking-wider uppercase mb-2 block">Web Development</span>
-                                <h4 class="text-xl font-bold text-white mb-3 group-hover:text-champagne transition-colors">Personal Portfolio</h4>
-                                <p class="text-gray-400 text-sm leading-relaxed mb-4">
-                                    A premium, responsive portfolio website designed meticulously with a dark Onyx theme, Champagne Gold accents, and custom interactions.
+                                <h4 class="text-xl font-bold text-white mb-3 group-hover:text-champagne-light transition-colors">Personal Portfolio</h4>
+                                <p class="text-gray-300/85 text-sm leading-relaxed mb-6">
+                                    A premium, responsive portfolio website crafted with a Liquid Glass aesthetic, deep Onyx canvas, Champagne Gold highlights, and fluid micro-interactions.
                                 </p>
                             </div>
-                            <div class="flex flex-wrap gap-2 mt-4">
-                                <span class="text-xs bg-onyx-900 text-gray-300 px-3 py-1 rounded-full border border-onyx-600">Pure HTML/CSS</span>
-                                <span class="text-xs bg-onyx-900 text-gray-300 px-3 py-1 rounded-full border border-onyx-600">JS</span>
-                                <span class="text-xs bg-onyx-900 text-gray-300 px-3 py-1 rounded-full border border-onyx-600">Grid Layout</span>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                <span class="text-xs liquid-pill text-gray-200 px-3 py-1 rounded-full">Liquid Glass</span>
+                                <span class="text-xs liquid-pill text-gray-200 px-3 py-1 rounded-full">Tailwind CSS</span>
+                                <span class="text-xs liquid-pill text-gray-200 px-3 py-1 rounded-full">JavaScript</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Project 4: Partikel Objek Flora and Fauna -->
-                    <div class="project-card bg-onyx-800 rounded-2xl overflow-hidden reveal group flex flex-col h-full" style="transition-delay: 300ms;">
-                        <div class="h-48 bg-onyx-700 relative overflow-hidden flex items-center justify-center">
-                            <div class="absolute inset-0 opacity-20 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PHBhdGggZD0iTTAgMGgyMHYyMEgwem0xMCAxMGgxMHYxMEgxMHoiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iLjA1Ii8+PC9zdmc+')]"></div>
-                            <svg class="w-16 h-16 text-champagne group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
-                            </svg>
+                    <!-- Project 4 -->
+                    <div class="liquid-glass liquid-card rounded-3xl overflow-hidden reveal group flex flex-col h-full" style="transition-delay: 200ms;">
+                        <div class="h-48 relative overflow-hidden flex items-center justify-center border-b border-white/10 bg-gradient-to-br from-white/[0.04] via-transparent to-champagne/[0.08]">
+                            <div class="w-24 h-24 rounded-full bg-champagne/15 blur-2xl absolute"></div>
+                            <div class="relative z-10 w-20 h-20 rounded-2xl liquid-glass-inner flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                                <svg class="w-10 h-10 text-champagne" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+                                </svg>
+                            </div>
                         </div>
-                        <div class="p-8 flex-grow flex flex-col justify-between">
+                        <div class="p-8 flex-grow flex flex-col justify-between relative z-10">
                             <div>
                                 <span class="text-xs font-semibold text-champagne tracking-wider uppercase mb-2 block">Interactive Graphics</span>
-                                <h4 class="text-xl font-bold text-white mb-3 group-hover:text-champagne transition-colors">Partikel Objek Flora & Fauna</h4>
-                                <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                                <h4 class="text-xl font-bold text-white mb-3 group-hover:text-champagne-light transition-colors">Partikel Objek Flora & Fauna</h4>
+                                <p class="text-gray-300/85 text-sm leading-relaxed mb-6">
                                     An interactive web simulation rendering complex flora and fauna object forms through dynamic particle animations and generative design principles.
                                 </p>
                             </div>
-                            <div class="flex flex-wrap gap-2 mt-4">
-                                <span class="text-xs bg-onyx-900 text-gray-300 px-3 py-1 rounded-full border border-onyx-600">JavaScript</span>
-                                <span class="text-xs bg-onyx-900 text-gray-300 px-3 py-1 rounded-full border border-onyx-600">HTML5 Canvas</span>
-                                <span class="text-xs bg-onyx-900 text-gray-300 px-3 py-1 rounded-full border border-onyx-600">UI/UX</span>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                <span class="text-xs liquid-pill text-gray-200 px-3 py-1 rounded-full">JavaScript</span>
+                                <span class="text-xs liquid-pill text-gray-200 px-3 py-1 rounded-full">HTML5 Canvas</span>
+                                <span class="text-xs liquid-pill text-gray-200 px-3 py-1 rounded-full">UI/UX</span>
                             </div>
                         </div>
                     </div>
+
                 </div>
             </div>
         </section>
 
         <!-- Contact Section -->
-        <section id="contact" class="py-24 bg-onyx-800 relative">
+        <section id="contact" class="py-24 relative">
             <div class="max-w-7xl mx-auto px-6 lg:px-8">
-                <div class="bg-onyx-900 rounded-3xl p-8 md:p-12 border border-onyx-700 shadow-2xl reveal">
-                    <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
+                <div class="liquid-glass rounded-[32px] p-6 sm:p-10 md:p-12 reveal">
+                    <div class="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-12 items-center">
                         
                         <!-- Socials / Direct Contact Info -->
                         <div class="lg:col-span-2 order-2 lg:order-1 flex flex-col justify-center">
                             <h3 class="text-3xl font-bold text-white mb-4 text-center lg:text-left">Let's Connect!</h3>
-                            <p class="text-gray-400 mb-8 leading-relaxed text-center lg:text-left">
+                            <p class="text-gray-300/85 mb-8 leading-relaxed text-center lg:text-left">
                                 Feel free to reach out for collaborations, project inquiries, or just to say hi. I'm always excited to build something new!
                             </p>
                             
-                            <div class="space-y-6 flex flex-col items-center lg:items-start">
-                                <a href="https://github.com/yourusername" target="_blank" class="flex items-center text-gray-300 hover:text-champagne transition-colors duration-300 group w-fit">
-                                    <div class="w-12 h-12 rounded-full bg-onyx-800 flex items-center justify-center border border-onyx-600 group-hover:border-champagne group-hover:scale-110 mr-4 transition-all">
+                            <div class="space-y-4 flex flex-col items-center lg:items-start">
+                                <a href="https://github.com/suryapramudityaprayogi" target="_blank" rel="noopener noreferrer" class="flex items-center text-gray-200 hover:text-champagne-light transition-all duration-300 group w-full max-w-xs p-2.5 rounded-2xl hover:bg-white/[0.05]">
+                                    <div class="w-12 h-12 rounded-2xl liquid-glass-inner flex items-center justify-center group-hover:border-champagne/50 group-hover:scale-105 mr-4 transition-all text-champagne">
                                         <i class="fa-brands fa-github text-xl"></i>
                                     </div>
                                     <span class="font-medium tracking-wide">GitHub</span>
                                 </a>
-                                <a href="https://instagram.com/yourusername" target="_blank" class="flex items-center text-gray-300 hover:text-champagne transition-colors duration-300 group w-fit">
-                                    <div class="w-12 h-12 rounded-full bg-onyx-800 flex items-center justify-center border border-onyx-600 group-hover:border-champagne group-hover:scale-110 mr-4 transition-all">
+                                <a href="https://instagram.com/justpissangoreng" target="_blank" rel="noopener noreferrer" class="flex items-center text-gray-200 hover:text-champagne-light transition-all duration-300 group w-full max-w-xs p-2.5 rounded-2xl hover:bg-white/[0.05]">
+                                    <div class="w-12 h-12 rounded-2xl liquid-glass-inner flex items-center justify-center group-hover:border-champagne/50 group-hover:scale-105 mr-4 transition-all text-champagne">
                                         <i class="fa-brands fa-instagram text-xl"></i>
                                     </div>
                                     <span class="font-medium tracking-wide">Instagram</span>
                                 </a>
-                                <a href="https://wa.me/1234567890" target="_blank" class="flex items-center text-gray-300 hover:text-champagne transition-colors duration-300 group w-fit">
-                                    <div class="w-12 h-12 rounded-full bg-onyx-800 flex items-center justify-center border border-onyx-600 group-hover:border-champagne group-hover:scale-110 mr-4 transition-all">
+                                <a href="https://wa.me/6285169790097" target="_blank" rel="noopener noreferrer" class="flex items-center text-gray-200 hover:text-champagne-light transition-all duration-300 group w-full max-w-xs p-2.5 rounded-2xl hover:bg-white/[0.05]">
+                                    <div class="w-12 h-12 rounded-2xl liquid-glass-inner flex items-center justify-center group-hover:border-champagne/50 group-hover:scale-105 mr-4 transition-all text-champagne">
                                         <i class="fa-brands fa-whatsapp text-xl"></i>
                                     </div>
                                     <span class="font-medium tracking-wide">WhatsApp</span>
@@ -414,26 +635,26 @@ developer.innovate();</code></pre>
                             </div>
                         </div>
 
-                        <!-- Form -->
+                        <!-- Nested Liquid Glass Form -->
                         <div class="lg:col-span-3 order-1 lg:order-2">
-                            <form onsubmit="event.preventDefault();" class="space-y-6 bg-onyx-800 p-8 rounded-2xl border border-onyx-700">
-                                <h4 class="text-xl font-bold text-white mb-6">Send a Message</h4>
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <form onsubmit="event.preventDefault();" class="space-y-6 liquid-glass-inner p-6 sm:p-8 rounded-3xl">
+                                <h4 class="text-xl font-bold text-white mb-2">Send a Message</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                                     <div>
                                         <label class="block text-sm font-medium text-gray-300 mb-2">Name</label>
-                                        <input type="text" placeholder="John Doe" class="w-full px-4 py-3 rounded-xl input-premium text-white placeholder-gray-600" required>
+                                        <input type="text" placeholder="John Doe" class="w-full px-4 py-3 rounded-xl liquid-input text-white placeholder-gray-500" required>
                                     </div>
                                     <div>
                                         <label class="block text-sm font-medium text-gray-300 mb-2">Email</label>
-                                        <input type="email" placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl input-premium text-white placeholder-gray-600" required>
+                                        <input type="email" placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl liquid-input text-white placeholder-gray-500" required>
                                     </div>
                                 </div>
                                 <div>
                                     <label class="block text-sm font-medium text-gray-300 mb-2">Message</label>
-                                    <textarea rows="4" placeholder="How can I help you?" class="w-full px-4 py-3 rounded-xl input-premium text-white placeholder-gray-600 resize-none" required></textarea>
+                                    <textarea rows="4" placeholder="How can I help you?" class="w-full px-4 py-3 rounded-xl liquid-input text-white placeholder-gray-500 resize-none" required></textarea>
                                 </div>
                                 <div class="text-right">
-                                    <button type="submit" class="w-full md:w-auto bg-champagne hover:bg-champagne-light text-onyx-900 px-8 py-3 rounded-xl font-bold transition-all duration-300 transform hover:-translate-y-1 shadow-[0_4px_15px_rgba(212,175,55,0.2)]">
+                                    <button type="submit" class="w-full md:w-auto liquid-btn-gold text-onyx-950 px-8 py-3.5 rounded-xl font-bold">
                                         Send Message <i class="fa-solid fa-paper-plane ml-2"></i>
                                     </button>
                                 </div>
@@ -446,31 +667,30 @@ developer.innovate();</code></pre>
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-onyx-900 border-t border-onyx-700 py-10">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between">
-            <div class="mb-4 md:mb-0">
-                <span class="text-xl font-bold text-white">S<span class="text-champagne">P</span>P.</span>
+    <!-- Liquid Glass Footer -->
+    <footer class="relative z-10 border-t border-white/10 bg-white/[0.02] backdrop-blur-xl py-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div>
+                <span class="text-xl font-bold text-white">S<span class="text-champagne">P</span>P<span class="text-champagne">.</span></span>
             </div>
-            <p class="text-gray-500 text-sm text-center md:text-left mb-4 md:mb-0">
+            <p class="text-gray-400 text-sm text-center md:text-left">
                 &copy; 2026 Surya Pramuditya Prayogi (B26006). All rights reserved.
             </p>
-            <div class="flex space-x-6">
-                <!-- Social Links -->
-                <a href="https://github.com/suryapramudityaprayogi" target="_blank" class="text-gray-400 hover:text-champagne transition-colors text-xl" aria-label="GitHub">
+            <div class="flex space-x-3">
+                <a href="https://github.com/suryapramudityaprayogi" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full liquid-pill flex items-center justify-center text-gray-300 hover:text-champagne hover:border-champagne/40 transition-all text-lg" aria-label="GitHub">
                     <i class="fa-brands fa-github"></i>
                 </a>
-                <a href="https://instagram.com/justpissangoreng" target="_blank" class="text-gray-400 hover:text-champagne transition-colors text-xl" aria-label="Instagram">
+                <a href="https://instagram.com/justpissangoreng" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full liquid-pill flex items-center justify-center text-gray-300 hover:text-champagne hover:border-champagne/40 transition-all text-lg" aria-label="Instagram">
                     <i class="fa-brands fa-instagram"></i>
                 </a>
-                <a href="https://wa.me/085169790097" target="_blank" class="text-gray-400 hover:text-champagne transition-colors text-xl" aria-label="WhatsApp">
+                <a href="https://wa.me/6285169790097" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full liquid-pill flex items-center justify-center text-gray-300 hover:text-champagne hover:border-champagne/40 transition-all text-lg" aria-label="WhatsApp">
                     <i class="fa-brands fa-whatsapp"></i>
                 </a>
             </div>
         </div>
     </footer>
 
-    <!-- JavaScript for Interactivity -->
+    <!-- JavaScript for Interactivity & Liquid Specular Tracking -->
     <script>
         // Mobile Menu Toggle
         const btn = document.getElementById('mobile-menu-btn');
@@ -487,7 +707,6 @@ developer.innovate();</code></pre>
             }
         });
 
-        // Close mobile menu on link click
         mobileLinks.forEach(link => {
             link.addEventListener('click', () => {
                 menu.classList.add('hidden');
@@ -495,31 +714,29 @@ developer.innovate();</code></pre>
             });
         });
 
-        // Sticky Navbar Effect on Scroll
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 20) {
-                navbar.classList.add('shadow-lg');
-            } else {
-                navbar.classList.remove('shadow-lg');
-            }
+        // Liquid Specular Cursor Tracking on Cards
+        document.querySelectorAll('.liquid-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
         });
 
         // Scroll Reveal Animation
         function reveal() {
-            var reveals = document.querySelectorAll(".reveal");
-            for (var i = 0; i < reveals.length; i++) {
-                var windowHeight = window.innerHeight;
-                var elementTop = reveals[i].getBoundingClientRect().top;
-                var elementVisible = 100;
-
-                if (elementTop < windowHeight - elementVisible) {
-                    reveals[i].classList.add("active");
+            const reveals = document.querySelectorAll('.reveal');
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 90) {
+                    reveals[i].classList.add('active');
                 }
             }
         }
-        window.addEventListener("scroll", reveal);
-        // Trigger once on load
+        window.addEventListener('scroll', reveal);
         reveal();
     </script>
 </body>
